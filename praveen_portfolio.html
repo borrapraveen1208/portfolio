@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borra Praveen - Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f7fafc;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 2px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #2b6cb0;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: #2b6cb0;
+            transition: 0.3s;
+        }
+
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-top: 0;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .profile-image-container {
+            margin-bottom: 2rem;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .contact-links a:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .about-container p {
+            font-size: 1.15rem;
+            color: #4a5568;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #667eea;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .education-header h3 {
+            font-size: 1.5rem;
+            color: #2b6cb0;
+            font-weight: 600;
+        }
+
+        .year-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .education-institution {
+            font-size: 1.1rem;
+            color: #4a5568;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .education-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            font-size: 1.4rem;
+            color: #2b6cb0;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.7rem 1.3rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .cert-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: #667eea;
+            opacity: 0.2;
+        }
+
+        .cert-card h3 {
+            font-size: 1.3rem;
+            color: #2b6cb0;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .cert-issuer {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .activities-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-left: 5px solid #764ba2;
+            transition: transform 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateX(5px);
+        }
+
+        .activity-card h3 {
+            font-size: 1.3rem;
+            color: #2b6cb0;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .activity-card p {
+            color: #4a5568;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .education-header {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 60px 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">BP</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#activities">Activities</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-content">
+            <div class="profile-image-container">
+                <img src="profile.jpg" class="profile-image" alt="Borra Praveen">
+            </div>
+            <h1>Borra Praveen</h1>
+            <h2>Computer Science Student & Aspiring Cybersecurity Professional</h2>
+            <p>
+                Passionate about technology, cybersecurity, and ethical hacking. 
+                Currently pursuing B.Tech in Computer Science Engineering at AITAM College, 
+                with a strong foundation in programming and a keen interest in protecting digital assets.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:your.email@example.com">📧 Email</a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/yourprofile" target="_blank">💻 GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <p>
+                Curious and motivated Computer Science student at AITAM College (2027) with strong proficiency 
+                in C++, Python, and Java. I am a dedicated problem-solver with a keen interest in cybersecurity 
+                and ethical hacking, constantly seeking opportunities to expand my knowledge and contribute to 
+                the field of information security.
+            </p>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <div class="education-header">
+                    <h3>Bachelor of Technology</h3>
+                    <span class="year-badge">2023 - 2027</span>
+                </div>
+                <div class="education-institution">Computer Science & Engineering</div>
+                <p style="color: #4a5568; margin-bottom: 1rem;">Aditya Institute of Technology and Management, Tekkali</p>
+                <div class="education-details">
+                    <div class="detail-item">
+                        <span class="detail-label">University</span>
+                        <span class="detail-value">JNTUGV, Vizianagaram</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Performance</span>
+                        <span class="detail-value">75%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value">Pursuing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <div class="education-header">
+                    <h3>Intermediate Education</h3>
+                    <span class="year-badge">2021 - 2023</span>
+                </div>
+                <div class="education-institution">Narayana Junior College, Vizag</div>
+                <p style="color: #4a5568; margin-bottom: 1rem;">Board of Intermediate Education, Andhra Pradesh</p>
+                <div class="education-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Stream</span>
+                        <span class="detail-value">MPC</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Performance</span>
+                        <span class="detail-value">94%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Year</span>
+                        <span class="detail-value">2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-card">
+                <div class="education-header">
+                    <h3>Secondary School Certificate</h3>
+                    <span class="year-badge">2020 - 2021</span>
+                </div>
+                <div class="education-institution">Sri Chaitanya Techno School, Palasa</div>
+                <p style="color: #4a5568; margin-bottom: 1rem;">Board of Secondary Education, Andhra Pradesh</p>
+                <div class="education-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Grade</span>
+                        <span class="detail-value">10th Standard</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Performance</span>
+                        <span class="detail-value">98%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Year</span>
+                        <span class="detail-value">2021</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical & Soft Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <div class="skill-items">
+                    <span class="skill-item">C++</span>
+                    <span class="skill-item">Java</span>
+                    <span class="skill-item">Python</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools & Technologies</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Microsoft Office</span>
+                    <span class="skill-item">AWS Cloud</span>
+                    <span class="skill-item">Django</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <div class="skill-items">
+                    <span class="skill-item">Problem Solving</span>
+                    <span class="skill-item">Communication</span>
+                    <span class="skill-item">Teamwork</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <h3>AWS Cloud Computing</h3>
+                <p class="cert-issuer">Issued by APSSDC (Andhra Pradesh State Skills Development Corporation)</p>
+            </div>
+
+            <div class="cert-card">
+                <h3>Django Python Framework</h3>
+                <p class="cert-issuer">Issued by APSSDC (Andhra Pradesh State Skills Development Corporation)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="activities">
+        <h2 class="section-title">Professional Experience & Activities</h2>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <h3>Cybersecurity Analyst - Tata Virtual Job Simulation</h3>
+                <p>Gained hands-on experience in threat detection and incident reporting through an immersive virtual simulation program, developing practical skills in identifying and responding to security threats.</p>
+            </div>
+
+            <div class="activity-card">
+                <h3>Deloitte Virtual Job Simulation - Cybersecurity</h3>
+                <p>Focused on log inspection and threat detection methodologies, learning industry-standard practices for analyzing security logs and identifying potential vulnerabilities in systems.</p>
+            </div>
+
+            <div class="activity-card">
+                <h3>Community Volunteer - Digital Safety Initiative</h3>
+                <p>Volunteered in a community campaign to survey and educate locals on digital parenting and online safety, contributing to raising awareness about cybersecurity in everyday life.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Borra Praveen. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Built with dedication and passion for technology</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
